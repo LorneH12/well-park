@@ -3,6 +3,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 // ---------- renderer, camera, light ----------
+const probe = document.createElement('canvas');
+if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {
+  const m = document.createElement('div'); m.id = 'nogl';
+  m.innerHTML = '<b>This browser has 3D graphics switched off.</b><br>In Chrome: Settings, System, turn on “Use graphics acceleration when available”, then Relaunch. Or open this page in another browser.';
+  document.body.appendChild(m);
+  throw new Error('WebGL unavailable');
+}
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
